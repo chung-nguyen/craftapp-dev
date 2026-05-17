@@ -1,0 +1,25 @@
+{
+  "LocaleLayout": {
+    "title": "Craft App",
+    "description": "A multilingual Next.js starter built with next-intl."
+  },
+  "HomePage": {
+    "title": "To get started, edit the page.tsx file.",
+    "descriptionBefore": "Looking for a starting point or more instructions? Head over to",
+    "templates": "Templates",
+    "descriptionMiddle": "or the",
+    "learning": "Learning",
+    "descriptionAfter": "center.",
+    "deployNow": "Deploy Now",
+    "documentation": "Documentation",
+    "nextLogoAlt": "Next.js logo",
+    "vercelLogoAlt": "Vercel logomark"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "zh-CN": "Chinese (Simplified)",
+    "zh-TW": "Chinese (Traditional)",
+    "ja": "Japanese"
+  }
+}

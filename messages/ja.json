@@ -1,0 +1,25 @@
+{
+  "LocaleLayout": {
+    "title": "Craft App",
+    "description": "next-intl で構築した多言語対応の Next.js スターターです。"
+  },
+  "HomePage": {
+    "title": "まずは page.tsx ファイルを編集してください。",
+    "descriptionBefore": "開始用テンプレートや詳細な手順は",
+    "templates": "テンプレート",
+    "descriptionMiddle": "または",
+    "learning": "学習センター",
+    "descriptionAfter": "をご覧ください。",
+    "deployNow": "今すぐデプロイ",
+    "documentation": "ドキュメント",
+    "nextLogoAlt": "Next.js ロゴ",
+    "vercelLogoAlt": "Vercel ロゴ"
+  },
+  "LanguageSwitcher": {
+    "label": "言語",
+    "en": "英語",
+    "zh-CN": "簡体字中国語",
+    "zh-TW": "繁体字中国語",
+    "ja": "日本語"
+  }
+}

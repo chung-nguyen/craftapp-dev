@@ -1,0 +1,25 @@
+{
+  "LocaleLayout": {
+    "title": "Craft App",
+    "description": "使用 next-intl 建置的多語言 Next.js 入門專案。"
+  },
+  "HomePage": {
+    "title": "若要開始，請編輯 page.tsx 檔案。",
+    "descriptionBefore": "需要起點或更多說明？請前往",
+    "templates": "範本",
+    "descriptionMiddle": "或",
+    "learning": "學習中心",
+    "descriptionAfter": "。",
+    "deployNow": "立即部署",
+    "documentation": "文件",
+    "nextLogoAlt": "Next.js 標誌",
+    "vercelLogoAlt": "Vercel 標誌"
+  },
+  "LanguageSwitcher": {
+    "label": "語言",
+    "en": "英語",
+    "zh-CN": "簡體中文",
+    "zh-TW": "繁體中文",
+    "ja": "日語"
+  }
+}
