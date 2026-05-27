@@ -14,7 +14,7 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
   const pathname = usePathname();
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="form-group" style={{ marginBottom: 0 }}>
       <label htmlFor="locale-select" className="sr-only">
         {t("label")}
       </label>
@@ -24,7 +24,7 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
         onChange={(event) => {
           router.replace(pathname, { locale: event.target.value });
         }}
-        className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+        className="form-control"
         aria-label={t("label")}
       >
         {routing.locales.map((loc) => (

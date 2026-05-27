@@ -23,7 +23,7 @@ export default async function RootPage() {
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <header className="flex justify-end p-4">
+      <header className="hayper-locale-bar text-right">
         <LanguageSwitcher locale={locale} />
       </header>
       <HomePageView />
