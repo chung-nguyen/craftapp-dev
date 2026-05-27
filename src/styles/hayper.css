@@ -24,3 +24,21 @@
 .hayper-template .se-pre-con {
   display: none !important;
 }
+
+.hayper-masonry-grid {
+  display: flex;
+  margin-left: -15px;
+  width: auto;
+}
+
+.hayper-masonry-grid_column {
+  padding-left: 15px;
+  background-clip: padding-box;
+}
+
+.hayper-masonry-grid_column > .pf-item {
+  margin-bottom: 30px;
+  float: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+}

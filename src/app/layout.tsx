@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/Common/Footer";
+import { Header } from "@/components/Common/Header";
 import { HayperStyles } from "@/components/HayperStyles";
 import "./globals.css";
 
@@ -16,7 +18,9 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <HayperStyles />
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
