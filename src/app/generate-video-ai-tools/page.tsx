@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import previewOne from "@/assets/hayper/assets/img/team/2.jpg";
 import previewTwo from "@/assets/hayper/assets/img/team/3.jpg";
 import sampleOne from "@/assets/hayper/assets/img/team/4.jpg";
@@ -19,7 +19,12 @@ export const metadata: Metadata = {
     "Turn photos into viral AI dance videos in seconds. Create realistic trends & animations effortlessly with DancingAI.",
 };
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const inter = localFont({
+  src: "../../assets/fonts/Inter-Variable.ttf",
+  display: "swap",
+  variable: "--font-inter",
+  weight: "100 900",
+});
 
 const samples = [sampleOne, sampleTwo, sampleThree, sampleFour];
 const templates = [templateOne, templateTwo, templateThree];

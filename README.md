@@ -18,11 +18,21 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Video downloader
 
-The downloader is available at [http://localhost:3000/download-video](http://localhost:3000/download-video). It runs yt-dlp on the Next.js server, streams job progress to the browser, and stores completed files in the operating system's temporary directory.
+The downloader is available at [http://localhost:3000/download-video](http://localhost:3000/download-video). It runs local yt-dlp/ffmpeg binaries on the Next.js server, streams job progress to the browser, and stores completed files in the operating system's temporary directory.
 
-On first use, the server downloads the standalone yt-dlp release for its platform, verifies it against the release SHA-256 checksum, and performs a health check. Set `YT_DLP_PATH` to use a managed binary instead. Platform-specific ffmpeg and ffprobe binaries are installed with the application and health-checked before use; `FFMPEG_PATH` and `FFPROBE_PATH` can override them.
+Prepare the platform-specific local binaries once after `npm install`:
 
-Deploy this route to a persistent, single-instance Node.js runtime with outbound access to GitHub and supported media hosts, a writable temporary directory, and sufficient request duration for media downloads. It is not suitable for edge-only or multi-replica runtimes without replacing the in-memory queue with shared infrastructure. The bundled media tools are GPL-3.0-or-later; preserve their package licenses when distributing the application.
+```bash
+npm run dependencies:setup
+```
+
+This command downloads yt-dlp, verifies its published SHA-256 checksum, copies ffmpeg and ffprobe from their installed platform packages, health-checks all three tools, and writes them under `.local/bin/<platform>-<arch>/`. Runtime downloads never fetch executable code: they only execute those local files. Use `npm run dependencies:verify` to check the installation without downloading anything.
+
+The Inter font used by the app and its OFL license are checked into `src/assets/fonts`. Font Awesome CSS/webfonts are also served from `public/hayper`, so builds and browser page loads do not contact Google Fonts or cdnjs.
+
+Set `YT_DLP_PATH`, `FFMPEG_PATH`, and `FFPROBE_PATH` to use externally managed binaries instead. `VIDEO_DOWNLOADER_BIN_DIR` can point all three defaults at another local directory.
+
+Deploy this route to a persistent, single-instance Node.js runtime with access to supported media hosts, a writable temporary directory, and sufficient request duration for media downloads. Run `npm run dependencies:setup` while building the deployment artifact so production does not need GitHub access. It is not suitable for edge-only or multi-replica runtimes without replacing the in-memory queue with shared infrastructure. The bundled media tools are GPL-3.0-or-later; preserve their package licenses when distributing the application.
 
 Resource controls can be tuned with `VIDEO_DOWNLOAD_CONCURRENCY`, `VIDEO_DOWNLOAD_MAX_JOBS`, `VIDEO_DOWNLOAD_TIMEOUT_MS`, `VIDEO_DOWNLOAD_FILE_TTL_MS`, `VIDEO_DOWNLOAD_MAX_FILESIZE`, and `VIDEO_DOWNLOAD_RATE_LIMIT`. `VIDEO_DOWNLOAD_ALLOWED_HOSTS` adds trusted custom hosts to the default platform allowlist.
 

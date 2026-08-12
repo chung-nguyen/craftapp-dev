@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.local/bin/
 /.pnp
 .pnp.*
 .yarn/*

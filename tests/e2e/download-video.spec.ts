@@ -139,6 +139,21 @@ test("recovers safely from malformed browser history", async ({ page }) => {
   await expect(page.getByText("No downloads yet")).toBeVisible();
 });
 
+test("loads application assets without external CDN requests", async ({ page }) => {
+  const externalRequests: string[] = [];
+  page.on("request", (request) => {
+    const requestedUrl = new URL(request.url());
+    if (requestedUrl.hostname !== "127.0.0.1") externalRequests.push(request.url());
+  });
+
+  await page.goto("/");
+  await page.goto("/generate-video-ai-tools");
+  await page.goto("/download-video");
+  await page.waitForLoadState("networkidle");
+
+  expect(externalRequests).toEqual([]);
+});
+
 test("API rejects malformed and private-network URLs", async ({ request }) => {
   const invalid = await request.post("/api/download-video", {
     data: { url: "not-a-url", format: "MP4", quality: "1080p" },
