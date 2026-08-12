@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party Hayper template scripts are checked upstream, not as app code.
+    "public/hayper/**",
   ]),
 ]);
 
